@@ -1,0 +1,6 @@
+{
+  "name": "Rotary Club of RKU",
+  "description": "The official community and service platform for Rotary Club of RKU, Rajkot (District 3060). Promoting Service Above Self through local and global impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
