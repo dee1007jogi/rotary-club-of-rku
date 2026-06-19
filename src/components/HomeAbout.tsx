@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Target, Users, Shield, Award } from 'lucide-react';
 import RevealSection from './RevealSection';
+import GoldHoverText from './GoldHoverText';
 
 interface HomeAboutProps {
   setCurrentTab: (tab: string) => void;
@@ -34,7 +35,7 @@ export default function HomeAbout({ setCurrentTab }: HomeAboutProps) {
             
             {/* Left Content */}
             <div className="space-y-8">
-              <div className="space-y-4">
+              <GoldHoverText className="space-y-4">
                 <motion.div 
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -55,7 +56,7 @@ export default function HomeAbout({ setCurrentTab }: HomeAboutProps) {
                 <p className="text-lg text-slate-300 leading-relaxed max-w-xl">
                   Rotary Club of RKU is a dynamic chapter dedicated to creating lasting change in our communities and across the globe. We connect passionate individuals with meaningful causes.
                 </p>
-              </div>
+              </GoldHoverText>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
                 {features.map((feature, idx) => {
