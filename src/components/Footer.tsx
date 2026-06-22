@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { CLUB_INFO, SOCIAL_LINKS } from '../data';
 import { MapPin, Phone, Mail, Globe, ArrowUp, Calendar, Facebook, Instagram, Linkedin } from 'lucide-react';
 
@@ -7,6 +8,7 @@ interface FooterProps {
 }
 
 export default function Footer({ setCurrentTab }: FooterProps) {
+  const navigate = useNavigate();
   const scrollUp = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -25,13 +27,13 @@ export default function Footer({ setCurrentTab }: FooterProps) {
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <button
-              onClick={() => { setCurrentTab('registration'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={() => { navigate('/registration'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-2.5 rounded-xl transition duration-200 cursor-pointer text-sm"
             >
               Get Started
             </button>
             <button
-              onClick={() => { setCurrentTab('donations'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={() => { navigate('/donations'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="bg-transparent hover:bg-white/10 text-white border border-white/20 font-semibold px-6 py-2.5 rounded-xl transition duration-200 cursor-pointer text-sm"
             >
               Support Our Projects
@@ -68,7 +70,7 @@ export default function Footer({ setCurrentTab }: FooterProps) {
               {['home', 'about', 'service', 'projects', 'gallery', 'contact'].map((tab) => (
                 <li key={tab}>
                   <button
-                    onClick={() => { setCurrentTab(tab); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    onClick={() => { navigate(`/${tab === 'home' ? '' : tab}`); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                     className="hover:text-amber-400 transition-colors cursor-pointer text-left capitalize"
                   >
                     {tab === 'service' ? 'Our Causes' : tab === 'about' ? 'About Us' : tab}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Hero from './Hero';
 import ImpactStats from './ImpactStats';
 import HomeAbout from './HomeAbout';
@@ -11,6 +12,7 @@ interface HomeSectionProps {
 }
 
 export default function HomeSection({ setCurrentTab }: HomeSectionProps) {
+  const navigate = useNavigate();
 
   // Testimonials / Member Stories Database
   const memberStories = [
@@ -124,7 +126,7 @@ export default function HomeSection({ setCurrentTab }: HomeSectionProps) {
                     </div>
 
                     <button
-                      onClick={() => { setCurrentTab('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      onClick={() => { navigate('/projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                       className="text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline flex items-center gap-1.5 cursor-pointer max-w-fit mt-2"
                     >
                       Read project details <ArrowRight className="h-3 w-3" />
@@ -234,7 +236,7 @@ export default function HomeSection({ setCurrentTab }: HomeSectionProps) {
                 </h2>
               </div>
               <button
-                onClick={() => { setCurrentTab('service'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => { navigate('/service'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="inline-flex items-center gap-1 text-sm font-bold text-blue-700 dark:text-blue-400 hover:gap-1.5 transition-all cursor-pointer min-h-[44px]"
               >
                 Explore Areas of Focus <ArrowRight className="h-4 w-4" />

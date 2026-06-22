@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
@@ -72,7 +73,6 @@ const METADATA_MAP: Record<string, { title: string; description: string }> = {
 };
 
 export default function App() {
-  const [currentTab, setCurrentTab] = useState('home');
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('rku_rotary_dark_mode');
     if (saved !== null) {
@@ -127,15 +127,6 @@ export default function App() {
     }
   }, [darkMode]);
 
-  // Reset scroll to top on tab changes
-  useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [currentTab]);
-
   const handlePreselection = (interest: 'membership' | 'volunteer' | 'event', eventName?: string) => {
     setPreselectedInterest(interest);
     setPreselectedEventName(eventName);
@@ -146,92 +137,113 @@ export default function App() {
     setPreselectedEventName(undefined);
   };
 
-  const renderActiveTab = () => {
-    switch (currentTab) {
-      case 'home':
-        return <HomeSection setCurrentTab={setCurrentTab} />;
-      case 'about':
-        return <AboutSection />;
-      case 'projects':
-        return <ProjectsSection />;
-      case 'interaction':
-        return (
-          <InteractionSection
-            setCurrentTab={setCurrentTab}
-            setPreselectedInterest={handlePreselection}
-          />
-        );
-      case 'service':
-        return <ServiceSection />;
-      case 'registration':
-      case 'membership-registration':
-        return <MembershipRegistrationSection />;
-      case 'event-registration':
-        return <EventRegistrationSection />;
-      case 'donations':
-        return <DonationSection />;
-      case 'gallery':
-        return <GallerySection />;
-      case 'contact':
-        return <ContactSection />;
-      case 'members':
-        return <MembersSection />;
-      case 'board-of-members':
-        return <BoardOfMembersSection />;
-      default:
-        return <HomeSection setCurrentTab={setCurrentTab} />;
-    }
-  };
+  const MainContent = () => {
+    const location = useLocation();
+    const currentTab = location.pathname.substring(1) || 'home';
+    const metadata = METADATA_MAP[currentTab] || METADATA_MAP.home;
+    
+    // Scroll to top on route change
+    useEffect(() => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }, [location.pathname]);
 
-  const metadata = METADATA_MAP[currentTab] || METADATA_MAP.home;
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "Rotary Kengeri Upanagara",
+      "url": "https://rotaryrku.org/",
+      "logo": "https://rotaryrku.org/assets/rotary-logo-color-2019-simplified%20(1).svg",
+      "description": "A dedicated local chapter of Rotary International in Bangalore, focusing on community welfare and Service Above Self.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bangalore",
+        "addressRegion": "Karnataka",
+        "addressCountry": "IN"
+      }
+    };
+
+    return (
+      <>
+        <Helmet>
+          <title>{metadata.title}</title>
+          <meta name="description" content={metadata.description} />
+          <meta name="keywords" content="Rotary Club Kengeri Upanagara, Rotary Kengeri, NGO in Kengeri Bangalore, Community service Kengeri Upanagara, Rotary District 3191, Volunteer opportunities Kengeri, Best NGO in Bangalore South, Join Rotary Bangalore" />
+          <link rel="canonical" href={`https://rotaryrku.org/#/${currentTab === 'home' ? '' : currentTab}`} />
+          {/* Open Graph / Facebook */}
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={metadata.title} />
+          <meta property="og:description" content={metadata.description} />
+          <meta property="og:url" content={`https://rotaryrku.org/#/${currentTab === 'home' ? '' : currentTab}`} />
+          {/* Twitter */}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={metadata.title} />
+          <meta name="twitter:description" content={metadata.description} />
+          {/* JSON-LD Structured Data */}
+          <script type="application/ld+json">
+            {JSON.stringify(structuredData)}
+          </script>
+        </Helmet>
+        <div className="min-h-screen flex flex-col justify-between transition-colors duration-300 bg-white dark:bg-slate-950 font-sans antialiased text-slate-800 dark:text-slate-100">
+          
+          {/* Premium Header */}
+          <Header
+            currentTab={currentTab}
+            setCurrentTab={() => {}} // Legacy prop, safe to ignore now
+            darkMode={darkMode}
+            setDarkMode={setDarkMode}
+          />
+
+          {/* Main viewport canvas */}
+          <main className="flex-grow overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={location.pathname}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3, ease: 'easeInOut' }}
+              >
+                <Routes location={location} key={location.pathname}>
+                  <Route path="/" element={<HomeSection setCurrentTab={() => {}} />} />
+                  <Route path="/about" element={<AboutSection />} />
+                  <Route path="/projects" element={<ProjectsSection />} />
+                  <Route path="/interaction" element={<InteractionSection setCurrentTab={() => {}} setPreselectedInterest={handlePreselection} />} />
+                  <Route path="/service" element={<ServiceSection />} />
+                  <Route path="/registration" element={<MembershipRegistrationSection />} />
+                  <Route path="/membership-registration" element={<MembershipRegistrationSection />} />
+                  <Route path="/event-registration" element={<EventRegistrationSection />} />
+                  <Route path="/donations" element={<DonationSection />} />
+                  <Route path="/gallery" element={<GallerySection />} />
+                  <Route path="/contact" element={<ContactSection />} />
+                  <Route path="/members" element={<MembersSection />} />
+                  <Route path="/board-of-members" element={<BoardOfMembersSection />} />
+                  <Route path="*" element={<HomeSection setCurrentTab={() => {}} />} />
+                </Routes>
+              </motion.div>
+            </AnimatePresence>
+          </main>
+
+          {/* Structured Footer */}
+          <Footer setCurrentTab={() => {}} />
+
+          {/* Fixed Floating Actions */}
+          <FloatingActions />
+
+        </div>
+      </>
+    );
+  };
 
   return (
     <HelmetProvider>
-      <Helmet>
-        <title>{metadata.title}</title>
-        <meta name="description" content={metadata.description} />
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={metadata.title} />
-        <meta property="og:description" content={metadata.description} />
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={metadata.title} />
-        <meta name="twitter:description" content={metadata.description} />
-      </Helmet>
-      <CustomCursor />
-      <div className="min-h-screen flex flex-col justify-between transition-colors duration-300 bg-white dark:bg-slate-950 font-sans antialiased text-slate-800 dark:text-slate-100">
-        
-        {/* Premium Header */}
-        <Header
-          currentTab={currentTab}
-          setCurrentTab={setCurrentTab}
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-        />
-
-        {/* Main viewport canvas */}
-        <main className="flex-grow overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentTab}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-            >
-              {renderActiveTab()}
-            </motion.div>
-          </AnimatePresence>
-        </main>
-
-        {/* Structured Footer */}
-        <Footer setCurrentTab={setCurrentTab} />
-
-        {/* Fixed Floating Actions */}
-        <FloatingActions />
-
-      </div>
+      <BrowserRouter>
+        <CustomCursor />
+        <MainContent />
+      </BrowserRouter>
     </HelmetProvider>
   );
 }

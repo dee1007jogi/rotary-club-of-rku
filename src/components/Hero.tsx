@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, useMotionValue, useTransform, useSpring } from 'motion/react';
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
 
@@ -7,6 +8,7 @@ interface HeroProps {
 }
 
 export default function Hero({ setCurrentTab }: HeroProps) {
+  const navigate = useNavigate();
   const containerRef = useRef<HTMLElement>(null);
 
   const mouseX = useMotionValue(0);
@@ -121,14 +123,14 @@ export default function Hero({ setCurrentTab }: HeroProps) {
             className="mt-8 flex flex-wrap gap-4 items-center"
           >
             <button
-              onClick={() => { setCurrentTab('registration'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={() => { navigate('/registration'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="btn-holographic bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition duration-200 flex items-center gap-2 cursor-pointer h-12"
             >
               Join Us <ArrowRight className="h-4 w-4" />
             </button>
 
             <button
-              onClick={() => { setCurrentTab('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={() => { navigate('/projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="btn-pulse-aura bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl transition duration-200 cursor-pointer h-12"
             >
               Our Impact

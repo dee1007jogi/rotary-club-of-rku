@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react';
 import { CLUB_INFO } from '../data';
 
@@ -10,6 +11,7 @@ interface HeaderProps {
 }
 
 export default function Header({ currentTab, setCurrentTab, darkMode, setDarkMode }: HeaderProps) {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
@@ -31,7 +33,7 @@ export default function Header({ currentTab, setCurrentTab, darkMode, setDarkMod
   ];
 
   const handleNav = (tabId: string) => {
-    setCurrentTab(tabId);
+    navigate(`/${tabId === 'home' ? '' : tabId}`);
     setIsOpen(false);
     setOpenDropdown(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });

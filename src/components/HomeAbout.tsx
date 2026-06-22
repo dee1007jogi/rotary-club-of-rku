@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Target, Users, Shield, Award } from 'lucide-react';
 import RevealSection from './RevealSection';
@@ -9,6 +10,7 @@ interface HomeAboutProps {
 }
 
 export default function HomeAbout({ setCurrentTab }: HomeAboutProps) {
+  const navigate = useNavigate();
   // Features to display
   const features = [
     { icon: Target, title: 'Our Mission', desc: 'Advancing world understanding, goodwill, and peace through fellowship.' },
@@ -82,7 +84,7 @@ export default function HomeAbout({ setCurrentTab }: HomeAboutProps) {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => { setCurrentTab('about'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => { navigate('/about'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="mt-6 inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm tracking-wide shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all cursor-pointer"
               >
                 Learn More About Us

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { UPCOMING_EVENTS } from '../data';
 import { Calendar, Users, Briefcase, Award, ArrowRight, HeartHandshake, MapPin, Clock } from 'lucide-react';
 import PageHero from './PageHero';
@@ -10,6 +11,7 @@ interface InteractionSectionProps {
 }
 
 export default function InteractionSection({ setCurrentTab, setPreselectedInterest }: InteractionSectionProps) {
+  const navigate = useNavigate();
   
   const pathways = [
     {
@@ -62,7 +64,7 @@ export default function InteractionSection({ setCurrentTab, setPreselectedIntere
     if (setPreselectedInterest) {
       setPreselectedInterest('event', eventName);
     }
-    setCurrentTab('registration');
+    navigate('/registration');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -70,7 +72,7 @@ export default function InteractionSection({ setCurrentTab, setPreselectedIntere
     if (setPreselectedInterest) {
       setPreselectedInterest('volunteer');
     }
-    setCurrentTab('registration');
+    navigate('/registration');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
