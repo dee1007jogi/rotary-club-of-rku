@@ -3,7 +3,8 @@ import { CLUB_INFO, FOUR_WAY_TEST, LEADERSHIP_TEAMS, TEAM_YEARS } from '../data'
 import { MapPin, Calendar, Award, ShieldCheck, Mail, Phone, ExternalLink, Users, Briefcase, Trophy, ArrowRight } from 'lucide-react';
 import PageHero from './PageHero';
 import RevealSection from './RevealSection';
-import { motion, useMotionValue, useTransform } from 'motion/react';
+import { motion, useMotionValue, useTransform, AnimatePresence } from 'motion/react';
+import CountUp from 'react-countup';
 
 function StatCard({ number, label, icon: Icon, delay = 0 }: { number: string, label: string, icon: React.ElementType, delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,13 +31,16 @@ function StatCard({ number, label, icon: Icon, delay = 0 }: { number: string, la
     y.set(0);
   };
 
+  const numValue = parseInt(number.replace(/\D/g, '')) || 0;
+  const suffixValue = number.replace(/[0-9]/g, '');
+
   return (
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformPerspective: 800 }}
-      className="stat-card p-6 flex flex-col items-center justify-center text-center cursor-pointer min-h-[160px] border border-white/10 dark:border-white/5 shadow-2xl bg-white/5 dark:bg-slate-900/40"
+      className="stat-card p-6 flex flex-col items-center justify-center text-center cursor-pointer min-h-[160px] border border-white/10 dark:border-white/5 shadow-2xl bg-white/5 dark:bg-slate-900/40 rounded-2xl"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay }}
@@ -44,7 +48,9 @@ function StatCard({ number, label, icon: Icon, delay = 0 }: { number: string, la
       whileHover={{ scale: 1.05 }}
     >
       <Icon className="h-8 w-8 text-amber-500 mb-3 opacity-90" />
-      <span className="text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight">{number}</span>
+      <span className="text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight">
+        <CountUp end={numValue} suffix={suffixValue} duration={2.5} enableScrollSpy scrollSpyOnce />
+      </span>
       <span className="text-xs text-slate-500 dark:text-slate-300 uppercase tracking-widest mt-2 font-bold">{label}</span>
     </motion.div>
   );
@@ -58,9 +64,9 @@ export default function AboutSection() {
       
       {/* Full-width premium Page Hero */}
       <PageHero
-        title="About Rotary RKU"
-        badge="District 3065 • Rajkot"
-        description="Chartered under the auspices of Rotary District 3060, our club bridges the academic and research excellence of RK University with real-world, localized community welfare drives across Rajkot, Gujarat."
+        title="About Rotary Kengeri Upanagara"
+        badge="District 3191 • Bangalore"
+        description="Chartered under the auspices of Rotary International District 3191, our club bridges academic excellence with real-world, localized community welfare drives across the community."
         iconName="Award"
       />
 
@@ -89,13 +95,19 @@ export default function AboutSection() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-amber-500">Service Above Self</span>
               </h2>
               
-              <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed mb-6 font-medium">
-                Chartered on October 12, 2018, Rotary RKU bridges academic excellence with real-world community welfare. We leverage professional skills, university-backed volunteers, and business connections to lift communities across Rajkot.
-              </p>
+              <div className="space-y-4 text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed mb-6 font-medium">
+                <p>
+                  Rotary Kengeri Upanagara is a vibrant and service-oriented Rotary club under Rotary International District 3191, proudly serving the community since its charter in 1996 (Club ID: 31284). Guided by Rotary's motto, "Service Above Self," our members are committed to creating a positive impact through initiatives in healthcare, education, environmental sustainability, youth development, women empowerment, and community welfare.
+                </p>
+                <p>
+                  As part of a global network of over 1.5 million Rotarians across the world, we provide opportunities for leadership development, fellowship, professional networking, and meaningful community service. Through innovative projects, family-oriented activities, and collaborative partnerships, Rotary Kengeri Upanagara continues to build stronger communities and inspire lasting change.
+                </p>
+              </div>
 
               <div className="bg-white/40 dark:bg-slate-950/40 p-4 rounded-xl border border-white/50 dark:border-slate-800/50 mb-8 backdrop-blur-md">
-                <p className="text-xs md:text-sm text-slate-700 dark:text-slate-200 leading-relaxed italic font-semibold">
-                  "To provide service to others, promote integrity, and advance world understanding, goodwill, and peace."
+                <h3 className="font-bold text-amber-600 dark:text-amber-500 mb-2">Presidential Motto</h3>
+                <p className="text-sm md:text-base text-slate-800 dark:text-slate-200 leading-relaxed italic font-bold">
+                  "Stronger Membership • Stronger Fellowship • Stronger Rotary"
                 </p>
               </div>
 
@@ -104,42 +116,125 @@ export default function AboutSection() {
               </button>
             </motion.div>
 
-            {/* Right Panel (Stats Grid) */}
-            <div className="lg:col-span-7 z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 items-center">
-              <StatCard number="150+" label="Projects Delivered" icon={Briefcase} delay={0.2} />
-              <StatCard number="6+" label="Years of Impact" icon={Trophy} delay={0.4} />
-              <StatCard number="40+" label="Active Members" icon={Users} delay={0.6} />
+            {/* Right Panel (Stats Grid & Philosophy) */}
+            <div className="lg:col-span-7 z-10 flex flex-col gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 items-center">
+                <StatCard number="150+" label="Projects Delivered" icon={Briefcase} delay={0.2} />
+                <StatCard number="6+" label="Years of Impact" icon={Trophy} delay={0.4} />
+                <StatCard number="40+" label="Active Members" icon={Users} delay={0.6} />
+              </div>
+            
+              {/* 4-Way Test */}
+              <div className="bg-gradient-to-br from-blue-900/10 via-indigo-900/5 to-amber-900/10 dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 p-6 md:p-8 rounded-3xl border border-blue-100/80 dark:border-slate-800/80">
+                <div className="flex items-center gap-2 mb-4">
+                  <ShieldCheck className="h-6 w-6 text-amber-500" />
+                  <span className="font-mono text-xs font-extrabold tracking-widest text-amber-500 uppercase">Rotary Philosophy</span>
+                </div>
+                <h3 className="font-sans text-xl md:text-2xl font-bold text-slate-950 dark:text-white">
+                  {FOUR_WAY_TEST.title}
+                </h3>
+                <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-1 mb-6">
+                  {FOUR_WAY_TEST.description}
+                </p>
+                <motion.div 
+                  className="space-y-4"
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-50px" }}
+                  variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+                >
+                  {FOUR_WAY_TEST.steps.map((step) => (
+                    <motion.div
+                      key={step.num}
+                      variants={{
+                        hidden: { opacity: 0, x: -20 },
+                        visible: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 100 } }
+                      }}
+                      className="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm"
+                    >
+                      <div className={`font-mono text-sm md:text-base font-bold h-8 w-8 shrink-0 flex items-center justify-center rounded-lg border-2 ${step.color} text-slate-800 dark:text-slate-200`}>
+                        {step.num}
+                      </div>
+                      <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        {step.text}
+                      </p>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </div>
             </div>
             
           </div>
 
-            {/* 4-Way Test */}
-            <div className="bg-gradient-to-br from-blue-900/10 via-indigo-900/5 to-amber-900/10 dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 p-6 md:p-8 rounded-3xl border border-blue-100/80 dark:border-slate-800/80">
-              <div className="flex items-center gap-2 mb-4">
-                <ShieldCheck className="h-6 w-6 text-amber-500" />
-                <span className="font-mono text-xs font-extrabold tracking-widest text-amber-500 uppercase">Rotary Philosophy</span>
+            {/* Vision Section */}
+            <div className="bg-slate-900 p-6 md:p-8 rounded-3xl border border-slate-800 mt-10 shadow-sm text-white">
+              <div className="mb-6">
+                <h3 className="font-sans text-xl md:text-2xl font-bold text-white">
+                  Vision Statement – Rotary Kengeri Upanagara (Rotary Year 2026–27)
+                </h3>
+                <p className="text-slate-300 text-sm md:text-base mt-3 italic font-medium leading-relaxed">
+                  "As Rotary Kengeri Upanagara celebrates its 30th year of service, our vision is to build a vibrant, sustainable, and future-ready club by strengthening membership, enhancing fellowship, and developing the next generation of Rotary leaders. Through active member engagement, meaningful service projects, leadership opportunities, and a strong Club Service Avenue, we aspire to create a dynamic Rotary family that inspires service, empowers communities, and leaves a lasting legacy for future generations."
+                </p>
               </div>
-              <h3 className="font-sans text-xl md:text-2xl font-bold text-slate-950 dark:text-white">
-                {FOUR_WAY_TEST.title}
-              </h3>
-              <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-1 mb-6">
-                {FOUR_WAY_TEST.description}
-              </p>
-              <div className="space-y-4">
-                {FOUR_WAY_TEST.steps.map((step) => (
-                  <div
-                    key={step.num}
-                    className="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm"
-                  >
-                    <div className={`font-mono text-sm md:text-base font-bold h-8 w-8 shrink-0 flex items-center justify-center rounded-lg border-2 ${step.color} text-slate-800 dark:text-slate-200`}>
-                      {step.num}
-                    </div>
-                    <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
-                      {step.text}
-                    </p>
-                  </div>
-                ))}
+              <div className="mb-8">
+                <h4 className="font-bold text-amber-500 text-lg">Vision Theme</h4>
+                <p className="text-slate-200 font-bold mt-1">
+                  "30 Years of Service – Building Leaders, Strengthening Membership, Creating Lasting Impact."
+                </p>
               </div>
+
+              <h4 className="font-sans text-lg font-bold text-white mb-4">Key Vision Pillars</h4>
+              <motion.div 
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+              >
+                <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-700 hover:-translate-y-1 hover:shadow-md transition-all">
+                  <h5 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+                    <Users className="w-5 h-5" /> Membership Growth & Retention
+                  </h5>
+                  <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Build a strong and diverse membership base.</li>
+                    <li>Focus on member engagement, retention, and satisfaction.</li>
+                  </ul>
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-700 hover:-translate-y-1 hover:shadow-md transition-all">
+                  <h5 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+                    <Trophy className="w-5 h-5" /> Leadership Development
+                  </h5>
+                  <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Create opportunities for every member to learn, lead, and grow.</li>
+                    <li>Develop future club leaders through responsibilities and mentoring.</li>
+                  </ul>
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-700 hover:-translate-y-1 hover:shadow-md transition-all">
+                  <h5 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+                    <Briefcase className="w-5 h-5" /> Strong Club Service
+                  </h5>
+                  <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Strengthen fellowship, family participation, and member involvement.</li>
+                    <li>Build a vibrant and inclusive Rotary culture.</li>
+                  </ul>
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-700 hover:-translate-y-1 hover:shadow-md transition-all">
+                  <h5 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+                    <Award className="w-5 h-5" /> Meaningful Community Impact
+                  </h5>
+                  <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Execute sustainable service projects in health, environment, education, and community development.</li>
+                  </ul>
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-700 md:col-span-2 hover:-translate-y-1 hover:shadow-md transition-all">
+                  <h5 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+                    <Award className="w-5 h-5" /> Legacy of 30 Years
+                  </h5>
+                  <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Celebrate the club's rich history while preparing the foundation for the next generation of Rotary leadership and service.</li>
+                  </ul>
+                </motion.div>
+              </motion.div>
             </div>
 
         </div>
@@ -195,13 +290,19 @@ export default function AboutSection() {
               </div>
 
               {/* Dynamic Display of leadership roster */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                {LEADERSHIP_TEAMS[selectedYear]?.map((member) => (
-                  <div
-                    key={member.id}
-                    className="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/80 flex flex-col items-center text-center shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-blue-500/30 dark:hover:border-blue-400/30 transition-all duration-300 backdrop-blur-md group"
-                  >
-                    <div className="relative mb-4">
+              <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <AnimatePresence mode="popLayout">
+                  {LEADERSHIP_TEAMS[selectedYear]?.map((member) => (
+                    <motion.div
+                      layout
+                      initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                      transition={{ type: "spring", stiffness: 100, damping: 15 }}
+                      key={member.id}
+                      className="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/50 dark:border-slate-800/80 flex flex-col items-center text-center shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-blue-500/30 dark:hover:border-blue-400/30 transition-all duration-300 backdrop-blur-md group"
+                    >
+                      <div className="relative mb-4">
                       <img
                         src={member.image || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=256&h=256"}
                         alt={member.name}
@@ -235,9 +336,10 @@ export default function AboutSection() {
                         )}
                       </div>
                     )}
-                  </div>
-                ))}
-              </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
             </div>
           </RevealSection>
         </div>

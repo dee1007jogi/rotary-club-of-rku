@@ -25,15 +25,15 @@ export default function HomeSection({ setCurrentTab }: HomeSectionProps) {
       id: 'st-2',
       name: ' Rtn. Nagaraj V.',
       role: 'Member | Rotary Kengeri Upanagara',
-      story: '"Being a member of Rotary Kengeri Upanagara has been a truly rewarding journey. Rotary has given me the opportunity to serve society, build meaningful friendships, and work alongside committed leaders who are passionate about creating positive change. The club\'s spirit of fellowship, teamwork, and community service inspires every member to contribute beyond their personal interests. I am proud to be associated with Rotary Kengeri Upanagara, a club that continues to make a lasting impact on the community through service and leadership."',
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150&h=150',
+      story: 'Being a member of Rotary Kengeri Upanagara has been a truly rewarding journey. Rotary has given me the opportunity to serve society, build meaningful friendships, and work alongside committed leaders who are passionate about creating positive change. The club\'s spirit of fellowship, teamwork, and community service inspires every member to contribute beyond their personal interests. I am proud to be associated with Rotary Kengeri Upanagara, a club that continues to make a lasting impact on the community through service and leadership.',
+      avatar: 'assets/nagaraj.jpeg',
     },
     {
       id: 'st-3',
       name: 'Rtn. Prashanth Agera',
       role: 'Member | Rotary Kengeri Upanagara',
-      story: '"Rotary Kengeri Upanagara has provided me with a unique platform to serve the community, develop leadership skills, and build lifelong friendships. Being part of Rotary has enabled me to contribute to meaningful projects that create a positive impact on society while working alongside dedicated professionals and community leaders. The club\'s culture of service, fellowship, and personal growth makes it a truly enriching experience. I am proud to be a Rotarian and honored to be associated with Rotary Kengeri Upanagara."',
-      avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150&h=150',
+      story: 'Rotary Kengeri Upanagara has provided me with a unique platform to serve the community, develop leadership skills, and build lifelong friendships. Being part of Rotary has enabled me to contribute to meaningful projects that create a positive impact on society while working alongside dedicated professionals and community leaders. The club\'s culture of service, fellowship, and personal growth makes it a truly enriching experience. I am proud to be a Rotarian and honored to be associated with Rotary Kengeri Upanagara.',
+      avatar: 'assets/prashanth agera.jpeg',
     },
   ];
 
@@ -175,7 +175,7 @@ export default function HomeSection({ setCurrentTab }: HomeSectionProps) {
                 src={memberStories[activeStory].avatar}
                 alt={memberStories[activeStory].name}
                 referrerPolicy="no-referrer"
-                className="h-12 w-12 rounded-full object-cover border-2 border-amber-500 shadow-md"
+                className="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover border-2 border-amber-500 shadow-md"
               />
               <div>
                 <h4 className="font-sans font-extrabold text-sm text-white">

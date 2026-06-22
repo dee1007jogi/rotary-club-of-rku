@@ -98,7 +98,7 @@ export default function Hero({ setCurrentTab }: HeroProps) {
             variants={{ hidden: { opacity: 0, y: 30, filter: 'blur(10px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: 'easeOut' } } }}
             className="font-sans text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]"
           >
-            We are <span className="text-gradient-animated text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-amber-400">People of Action</span>
+            Welcome to <span className="text-gradient-animated text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-amber-400">Rotary Kengeri Upanagara</span>
           </motion.h1>
 
           <motion.h2
@@ -112,7 +112,7 @@ export default function Hero({ setCurrentTab }: HeroProps) {
             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
             className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl"
           >
-            At Rotary Kengeri Upanagara, we connect dynamic leaders, exchange transformative ideas, and step up to address immediate challenges. We are dedicated to creating a lasting impact in education, health, and local economies.
+            Rotary Kengeri Upanagara is a vibrant and service-oriented Rotary club under Rotary International District 3191, proudly serving the community since its charter in 1996 (Club ID: 31284).
           </motion.p>
 
           {/* CTAs */}
